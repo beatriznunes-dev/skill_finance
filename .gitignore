@@ -1,0 +1,7 @@
+# Dados financeiros reais não devem ir para o repositório.
+# Somente o modelo vazio é versionado.
+dados/*
+!dados/modelo_lancamentos.csv
+
+# Configurações locais do Claude Code
+.claude/settings.local.json
