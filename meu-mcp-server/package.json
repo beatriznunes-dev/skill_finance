@@ -7,7 +7,7 @@
   "scripts": {
     "build": "tsc",
     "start": "node build/index.js",
-    "test": "npm run build && node --test tests/*.test.mjs"
+    "test": "npm run build && node --test"
   },
   "engines": {
     "node": ">=20"

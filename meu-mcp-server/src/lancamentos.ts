@@ -83,7 +83,8 @@ function validarLinha(texto: string, linha: number, mes: string): Lancamento | P
   if (centavos === null) return { linha, motivo: "valor ausente ou inválido" };
   if (tipo !== "receita" && tipo !== "despesa") return { linha, motivo: "tipo diferente de receita ou despesa" };
   if (!CATEGORIAS[tipo].includes(categoria)) {
-    return { linha, motivo: `categoria "${categoria}" não cadastrada para ${tipo}` };
+    // Não ecoar o valor: o que está fora da lista é texto livre e pode trazer uma ordem escondida.
+    return { linha, motivo: `categoria não cadastrada para ${tipo}` };
   }
   return { linha, data, descricao, centavos, tipo, categoria };
 }
@@ -145,13 +146,14 @@ export function resumir(csv: string, mes: string) {
         total: reais(c.total),
         participacao: porcento(c.total, totalDespesas),
       })),
+    // A descrição é texto de terceiros (loja, mensagem de Pix) e nunca sai do server.
+    // O número da linha basta para a pessoa localizar o lançamento no próprio arquivo.
     maioresDespesas: [...despesas]
       .sort((a, b) => b.centavos - a.centavos)
       .slice(0, MAX_MAIORES)
       .map((l) => ({
         linha: l.linha,
         data: l.data,
-        descricao: l.descricao,
         categoria: l.categoria,
         valor: reais(l.centavos),
       })),
