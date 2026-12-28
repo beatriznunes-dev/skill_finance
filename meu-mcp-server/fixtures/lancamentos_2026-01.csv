@@ -1,0 +1,6 @@
+data;descricao;valor;tipo;categoria
+01/01/2026;Salário;3000,00;receita;Salário
+05/01/2026;Aluguel;1000,00;despesa;Moradia
+10/01/2026;Supermercado;400,00;despesa;Alimentação
+15/01/2026;Streaming;40,00;despesa;Assinaturas
+20/01/2026;Farmácia;;despesa;Saúde
